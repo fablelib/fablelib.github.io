@@ -3,13 +3,24 @@
 
 ## 1 先进入mysql数据库
 
-mysql通常是没有加到path里面的，所以需要找一下安装路径，一下是默认路径
+## 1.1 mysql通常是没有加到path里面的，所以需要找一下安装路径，一般是默认路径
 ```
 cd "C:\Program Files\MySQL\MySQL Server 5.1\bin"
+cd "C:\Program Files\MySQL\MySQL Server 5.5\bin"
 ```
+## 1.2 如果不是这个，全盘搜一下
 
-
-
+```
+where /R C:\ mysql.exe 2>nul
+where /R D:\ mysql.exe 2>nul
+where /R E:\ mysql.exe 2>nul
+```
+## 1.3 还会报错
+```
+mysql -u root -p
+'mysql' 不是内部或外部命令，也不是可运行的程序或批处理文件。
+```
+这是需要进入目录才行的，就是1.1那个
 
 ## 2 登录mysql
 ```
@@ -93,6 +104,19 @@ GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, CREATE TEMPORA
 FLUSH PRIVILEGES;
 ```
 
+再次补充：
+```
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, CREATE TEMPORARY TABLES ON `tg%`.* TO 'dev'@'10.0.%';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, CREATE TEMPORARY TABLES ON `tg%`.* TO 'dev'@'localhost';
+FLUSH PRIVILEGES;
+```
+
+忘记改密码的话，记得改一下
+```
+SET PASSWORD FOR 'dev'@'10.0.%' = PASSWORD('正确密码');
+SET PASSWORD FOR 'dev'@'localhost' = PASSWORD('正确密码');
+FLUSH PRIVILEGES;
+```
 
 ### 4.3 删除远程的root账户
 ```
@@ -120,4 +144,4 @@ FLUSH PRIVILEGES;
 secure_file_priv="C:/MySQLSecure"
 ```
 
-
+这里出错了，my.ini里面居然有两个3306，要看清楚，是在[mysqld]标签下的3306的下面
