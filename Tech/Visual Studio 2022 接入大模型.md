@@ -53,8 +53,18 @@ vs2022明明已经安装并可以正常使用了，但是却无法识别出来
 安装成功
 最好顺手打开试试是否正常，能不能编译
 
+## 5.注册VA
+关闭VS2022，将附件中的 oledlg.dll 复制到VS各个版本的主程序(devenv.exe)所在的目录.
+我的目录是
+```
+D:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE
+```
 
-## 5.安装codebuddy
+启动VS，进入VAX的配置项来输入下面的key完成注册：(扩展->VAssistX->Help->Regisiter)
+![[Pasted image 20261203115100.png]]
+
+
+## 6.安装codebuddy
 打开VS2022，点扩展-管理扩展
 搜索codebuddy，选择tencent cloud codebuddy。别选了山寨版的。
 
